@@ -45,6 +45,7 @@ body {
         2px 2px 5px -3px var(--shadowDark),
         inset 2px 2px 5px -3px var(--shadowDark);
     backdrop-filter: blur(2.5px);
+    transform: scale(1);
 }
 
 input::-webkit-outer-spin-button,
@@ -56,7 +57,7 @@ input::-webkit-inner-spin-button {
 .display {
     margin: 0 0 1rem 0;
     padding: 0 1.25rem;
-    width: inherit;
+    width: 24rem;
     aspect-ratio: 1 / 0.3;
     text-align: right;
     font-size: 3.5rem;
@@ -76,4 +77,71 @@ input::-webkit-inner-spin-button {
     cursor: text;
     outline: none;
     z-index: 1;
+}
+
+.display::placeholder {
+    color: var(--color);
+}
+
+.display::selection {
+    background-color: #a702e823;
+    color: #a702e8cc;
+}
+
+.buttons {
+    width: inherit;
+    aspect-ratio: 1 / 1.25;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    user-select: none;
+}
+
+.numpad {
+    width: 5rem;
+    aspect-ratio: 1;
+    border-radius: 2rem;
+    border: none;
+    box-shadow:
+        -2px -2px 2px -2px var(--shadowLight),
+        inset -2px -2px 2px -2px var(--shadowLight),
+        2px 2px 5px -2px var(--shadowDark),
+        inset 2px 2px 5px -2px var(--shadowDark);
+    font-size: 2rem;
+    background: transparent;
+    transition: all linear 500ms;
+    color: var(--color);
+    cursor: pointer;
+}
+
+.numpad:hover {
+    box-shadow:
+        -2px -2px 2px -2px var(--shadowLight),
+        -2px -2px 2px -2px var(--shadowLight),
+        2px 2px 5px -2px var(--shadowDark),
+        2px 2px 5px -2px var(--shadowDark);
+}
+
+.numpad:active {
+    box-shadow:
+        -2px -2px 2px -2px var(--shadowLight),
+        inset -2px -2px 2px -2px var(--shadowLight),
+        2px 2px 5px -2px var(--shadowDark),
+        inset 2px 2px 5px -2px var(--shadowDark);
+}
+
+#equal {
+    width: 11rem;
+    height: 5rem;
+}
+
+#equal:hover,
+#equal:focus {
+    background-color: var(--equalColor);
+}
+
+#allClear:hover,
+#allClear:focus {
+    background-color: var(--deleteColor);
 }
