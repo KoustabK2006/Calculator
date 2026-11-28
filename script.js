@@ -98,8 +98,17 @@ function calculate(exp) {
         if (op === "+") result += numbers[i + 1];
         else result -= numbers[i + 1];
     });
-    
+
     return result;
 }
 
-function showResult() {}
+function showResult() {
+  const result = calculate(display.value);
+  if(result === null)
+    return;
+  
+  if(Number.isFinite(result)) 
+    display.value = String(Number(result.toFixed(10)));
+  else
+    display.value = "Error";
+}
