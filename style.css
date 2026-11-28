@@ -5,6 +5,7 @@
     padding: 0px;
     box-sizing: border-box;
     font-family: "Dosis", "Rockwell", sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
 :root {
