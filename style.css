@@ -8,6 +8,11 @@
 }
 
 :root {
+    --color: #ffffff;
+    --shadowLight: #ffffff55;
+    --shadowDark: #000000aa;
+    --equalColor: #ffa500cc;
+    --deleteColor: #ff0000bb;
 }
 
 body {
@@ -22,4 +27,53 @@ body {
     background-size: cover;
     background-position: center;
     overflow: hidden;
+}
+
+.calculator {
+    margin: 0 1rem;
+    padding: 0.5rem;
+    min-width: 20rem;
+    max-width: 25rem;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 2.5rem;
+    box-shadow:
+        -2px -2px 5px -3px var(--shadowLight),
+        inset -2px -2px 5px -3px var(--shadowLight),
+        2px 2px 5px -3px var(--shadowDark),
+        inset 2px 2px 5px -3px var(--shadowDark);
+    backdrop-filter: blur(2.5px);
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.display {
+    margin: 0 0 1rem 0;
+    padding: 0 1.25rem;
+    width: inherit;
+    aspect-ratio: 1 / 0.3;
+    text-align: right;
+    font-size: 3.5rem;
+    background: transparent;
+    border: none;
+    border-radius: 2rem;
+    box-shadow:
+        -2px -2px 2px -2px var(--shadowLight),
+        inset -2px -2px 2px -2px var(--shadowLight),
+        2px 2px 5px -2px var(--shadowDark),
+        inset 2px 2px 5px -2px var(--shadowDark);
+    color: var(--color);
+    letter-spacing: 0.25rem;
+    word-spacing: -0.5rem;
+    overflow: hidden;
+    user-select: text;
+    cursor: text;
+    outline: none;
+    z-index: 1;
 }
