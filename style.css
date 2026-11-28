@@ -1,10 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Dosis:wght@200;300;400;500;600;700;800&display=swap");
 
-html {
-    font-size: min(100%, calc((100vw - 2 * 5vw) / 25), 2.3vh);
-    font-size: min(100%, calc((100vw - 2 * 5vw) / 25), 2.3svh);
-}
-
 * {
     margin: 0px;
     padding: 0px;
@@ -18,6 +13,8 @@ html {
     --shadowDark: #000000aa;
     --equalColor: #ffa500cc;
     --deleteColor: #ff0000bb;
+
+    --index: min(1rem, calc(100vw - 2 * 5vw) / 25, 2.3svh);
 }
 
 body {
@@ -35,14 +32,13 @@ body {
 }
 
 .calculator {
-    margin: 0 2rem;
-    padding: 0.5rem 0;
-    width: 25rem;
-    height: 40rem;
+    padding: calc(0.5 * var(--index));
+    width: calc(25 * var(--index));
+    height: calc(40 * var(--index));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border-radius: 2.5rem;
+    border-radius: calc(2.5 * var(--index));
     box-shadow:
         -2px -2px 5px -3px var(--shadowLight),
         inset -2px -2px 5px -3px var(--shadowLight),
@@ -58,23 +54,22 @@ input::-webkit-inner-spin-button {
 }
 
 .display {
-    margin: 0 0 0 0.5rem;
-    padding: 0 1.25rem;
-    width: 24rem;
+    padding: 0 calc(1.25 * var(--index));
+    width: 100%;
     aspect-ratio: 1 / 0.3;
     text-align: right;
-    font-size: 3.5rem;
+    font-size: calc(3.5 * var(--index));
     background: transparent;
     border: none;
-    border-radius: 2rem;
+    border-radius: calc(2 * var(--index));
     box-shadow:
         -2px -2px 2px -2px var(--shadowLight),
         inset -2px -2px 2px -2px var(--shadowLight),
         2px 2px 5px -2px var(--shadowDark),
         inset 2px 2px 5px -2px var(--shadowDark);
     color: var(--color);
-    letter-spacing: 0.25rem;
-    word-spacing: -0.5rem;
+    letter-spacing: calc(0.25 * var(--index));
+    word-spacing: calc(-0.5 * var(--index));
     overflow: hidden;
     user-select: text;
     cursor: text;
@@ -92,27 +87,27 @@ input::-webkit-inner-spin-button {
 }
 
 .buttons {
-    width: inherit;
+    width: 100%;
     aspect-ratio: 1 / 1.25;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-evenly;
-    column-gap: 0.25rem;
+    column-gap: calc(0.25 * var(--index));
     align-items: center;
     user-select: none;
 }
 
 .numpad {
-    width: 5rem;
+    width: calc(5 * var(--index));
     aspect-ratio: 1;
-    border-radius: 2rem;
+    border-radius: calc(2 * var(--index));
     border: none;
     box-shadow:
         -2px -2px 2px -2px var(--shadowLight),
         inset -2px -2px 2px -2px var(--shadowLight),
         2px 2px 5px -2px var(--shadowDark),
         inset 2px 2px 5px -2px var(--shadowDark);
-    font-size: 2rem;
+    font-size: calc(2 * var(--index));
     background: transparent;
     transition: all linear 500ms;
     color: var(--color);
@@ -136,8 +131,8 @@ input::-webkit-inner-spin-button {
 }
 
 #equal {
-    width: 11rem;
-    height: 5rem;
+    width: calc(11 * var(--index));
+    height: calc(5 * var(--index));
 }
 
 #equal:hover,
