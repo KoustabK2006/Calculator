@@ -32,7 +32,19 @@ buttons.forEach(button => function() {
 });
 
 
-function addOperation() {}
+function addOperation(op) {
+  const value = display.value;
+  if(value === "" || value === "-") {
+    if(op === "-") display.value = "-";
+    return;
+  }
+
+  const last = value.slice(-1);
+  if(operators.includes(last)) 
+    display.value = value.slice(0, -1) + op;
+  else
+    display.value += op;
+}
 
 function addDecimal() {}
 
