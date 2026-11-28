@@ -1,6 +1,6 @@
 const display = document.querySelector(".display");
 const keypad = document.querySelector(".buttons");
-const buttons = document.querySelector(".numpad");
+const buttons = document.querySelectorAll(".numpad");
 const operators = "+-*/%";
 const symbols = {
   plus: "+",
@@ -10,11 +10,14 @@ const symbols = {
   mod: "%"
 };
 
-buttons.forEach(button => function() {
-  button.addEventListener("click", function() {
+buttons.forEach((button) => {
+  button.addEventListener("click", function () {
     const id = button.id;
 
-    if(display.value === "Error" || id === "allClear")
+    if(display.value === "Error")
+      display.value = ""; // clear, then carry on
+
+    if(id === "allClear")
       display.value = "";
     else if(id === "delete")
       display.value = display.value.slice(0, -1);
@@ -28,7 +31,7 @@ buttons.forEach(button => function() {
       display.value += id.slice(3);
 
     display.scrollLeft = display.scrollWidth;
-  })
+  });
 });
 
 
@@ -48,12 +51,13 @@ function addOperation(op) {
 
 function addDecimal() {
   const current = display.value.split(/[+\-*/%]/).pop();
-  if(current.includes(".")) 
+
+  if(current.includes("."))
     return;
-  
-  if(display.value === "") 
+
+  if(current === "")
     display.value += "0.";
-  else 
+  else
     display.value += ".";
 }
 
