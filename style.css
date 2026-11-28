@@ -57,7 +57,7 @@ input::-webkit-inner-spin-button {
 .display {
     padding: 0 calc(1.25 * var(--index));
     width: 100%;
-    aspect-ratio: 1 / 0.3;
+    aspect-ratio: 1 / 0.35;
     text-align: right;
     font-size: calc(3.5 * var(--index));
     background: transparent;
@@ -105,12 +105,14 @@ input::-webkit-inner-spin-button {
     border: none;
     box-shadow:
         -2px -2px 2px -2px var(--shadowLight),
-        inset -2px -2px 2px -2px var(--shadowLight),
+        -2px -2px 2px -2px var(--shadowLight),
         2px 2px 5px -2px var(--shadowDark),
-        inset 2px 2px 5px -2px var(--shadowDark);
+        2px 2px 5px -2px var(--shadowDark);
     font-size: calc(2 * var(--index));
     background: transparent;
-    transition: all linear 500ms;
+    transition:
+        all ease-in-out 350ms,
+        transform ease-in-out 100ms;
     color: var(--color);
     cursor: pointer;
 }
@@ -118,17 +120,13 @@ input::-webkit-inner-spin-button {
 .numpad:hover {
     box-shadow:
         -2px -2px 2px -2px var(--shadowLight),
-        -2px -2px 2px -2px var(--shadowLight),
-        2px 2px 5px -2px var(--shadowDark),
-        2px 2px 5px -2px var(--shadowDark);
-}
-
-.numpad:active {
-    box-shadow:
-        -2px -2px 2px -2px var(--shadowLight),
         inset -2px -2px 2px -2px var(--shadowLight),
         2px 2px 5px -2px var(--shadowDark),
         inset 2px 2px 5px -2px var(--shadowDark);
+}
+
+.numpad:active {
+    transform: scale(0.92);
 }
 
 #equal {
