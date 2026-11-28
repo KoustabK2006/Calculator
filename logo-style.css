@@ -18,8 +18,8 @@
     width: 20rem;
     aspect-ratio: 1;
     position: absolute;
-    top: -5rem;
-    left: -5rem;
+    top: -6.5rem;
+    left: -6.5rem;
     border: none;
     border-radius: 3em;
     background: transparent;
@@ -31,10 +31,18 @@
     align-items: center;
     user-select: none;
     cursor: pointer;
-    transform: scale(0.5); /* Scale Up or Down the Logo from here */
+    transform: scale(0.35); /* Scale Up or Down the Logo from here */
     transition:
         box-shadow linear 500ms,
         border-radius cubic-bezier(0.75, 0, 0.25, 1) 600ms;
+}
+
+@media screen and (min-width: 840px) {
+    .logo {
+        top: -5rem;
+        left: -5rem;
+        transform: scale(0.5);
+    }
 }
 
 .status {
