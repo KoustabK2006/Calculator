@@ -46,8 +46,60 @@ function addOperation(op) {
     display.value += op;
 }
 
-function addDecimal() {}
+function addDecimal() {
+  const current = display.value.split(/[+\-*/%]/).pop();
+  if(current.includes(".")) 
+    return;
+  
+  if(display.value === "") 
+    display.value += "0.";
+  else 
+    display.value += ".";
+}
 
-function calculate(exp) {}
+function calculate(exp) {
+  const num = "(\\d+\\.?\\d*|\\.\\d+)";
+  const valid = new RegExp(`^-?${num}([+\\-*/%]-?${num})*$`);
+  if(!valid.test(exp)) 
+    return null;
+
+  const tokens = exp.match(/\d*\.?\d+\.?|[+\-*/%]/g);
+  const numbers = [];
+  const ops = [];
+  let expectNumber = true;
+  let sign = 1;
+
+  for (const token of tokens) {
+        if (expectNumber && token === "-") {
+            sign = -1;
+        } else if (expectNumber) {
+            let value = sign * Number(token);
+            const op = ops[ops.length - 1];
+
+            if (op === "*" || op === "/" || op === "%") {
+                ops.pop();
+                const left = numbers.pop();
+                if (op === "*") value = left * value;
+                else if (op === "/") value = left / value;
+                else value = left % value;
+            }
+
+            numbers.push(value);
+            sign = 1;
+            expectNumber = false;
+        } else {
+            ops.push(token);
+            expectNumber = true;
+        }
+    }
+
+    let result = numbers[0];
+    ops.forEach((op, i) => {
+        if (op === "+") result += numbers[i + 1];
+        else result -= numbers[i + 1];
+    });
+    
+    return result;
+}
 
 function showResult() {}
