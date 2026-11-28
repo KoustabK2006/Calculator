@@ -48,7 +48,7 @@
     align-items: center;
     grid-template-columns: 10rem 10rem;
     grid-template-rows: 10rem 10rem;
-    transform: scale(1);
+    transform: scale(0);
     transition: transform cubic-bezier(0.75, 0, 0.25, 1) 600ms;
     z-index: 7;
 }
@@ -133,4 +133,164 @@
 
 .twitter-status a:hover {
     color: black;
+}
+
+.logo-text {
+    width: 20rem;
+    height: 2.5rem;
+    color: hsl(350, 100%, 75%);
+    position: absolute;
+    font-size: 2.5rem;
+    font-family:
+        "Varela Round", "Josefin Sans", "Poppins", "Rockwell", sans-serif;
+    font-weight: 600;
+    text-align: center;
+    word-spacing: 0;
+    filter: drop-shadow(0 0 1em hsl(350, 100%, 80%));
+    text-shadow:
+        0 0 0.75em hsl(350, 100%, 80%, 1),
+        0 0 0.1em hsl(0, 0%, 100%, 0.1);
+    transition: all cubic-bezier(0.75, 0, 0.25, 1) 750ms;
+    z-index: 1;
+}
+
+.logo-container {
+    width: 20rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-element {
+    --pink-light: hsl(350, 100%, 85%);
+    --pink-dark: hsl(350, 100%, 72%);
+    width: 8em;
+    aspect-ratio: 1;
+    position: absolute;
+    background: linear-gradient(
+        45deg,
+        var(--pink-dark),
+        var(--pink-light),
+        var(--pink-light),
+        var(--pink-light),
+        var(--pink-dark)
+    );
+    border: 1px solid var(--pink-dark);
+    border-radius: 100% 0;
+    transition: transform cubic-bezier(0, 0.6, 1, 1) 500ms;
+}
+
+.element-circle {
+    width: 4.5rem;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 4rem;
+    background: hsl(350, 100%, 72%);
+    border-radius: 50%;
+    z-index: 4;
+    filter: blur(10px);
+}
+
+.element-left {
+    left: 4.25rem;
+    bottom: 0.75rem;
+    transform: rotateZ(75deg);
+    z-index: 5;
+}
+
+.element-mid-left {
+    left: 5.45rem;
+    bottom: 1.25rem;
+    transform: rotateZ(-60deg);
+    z-index: 3;
+}
+
+.element-mid {
+    bottom: 1.4rem;
+    transform: rotateZ(-45deg);
+    z-index: 4;
+}
+
+.element-mid-right {
+    right: 5.4rem;
+    bottom: 1.25rem;
+    transform: rotateZ(-30deg);
+    z-index: 3;
+}
+
+.element-right {
+    right: 4.22rem;
+    bottom: 0.8rem;
+    transform: rotateZ(-15deg);
+    z-index: 5;
+}
+
+.leaf-container {
+    width: 20rem;
+    height: 10rem;
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: end;
+    z-index: 6;
+}
+
+.leaves {
+    --green-light: hsl(85, 100%, 24%);
+    --green-dark: hsl(85, 100%, 21%);
+    width: 4.5rem;
+    aspect-ratio: 1;
+    position: absolute;
+    background: linear-gradient(
+        -45deg,
+        var(--green-dark),
+        var(--green-dark),
+        var(--green-light),
+        var(--green-dark),
+        var(--green-dark)
+    );
+    border: 1px solid var(--green-dark);
+    border-radius: 100% 0;
+    transition: transform cubic-bezier(0, 0.6, 1, 1) 500ms;
+}
+
+.leaf-1 {
+    left: 5.4rem;
+    bottom: -0.6rem;
+    transform: rotateZ(-95deg);
+    z-index: 7;
+}
+
+.leaf-2 {
+    left: 6.7rem;
+    bottom: 0.3rem;
+    transform: rotateZ(-65deg);
+    z-index: 8;
+}
+
+.leaf-3 {
+    right: 6.7rem;
+    bottom: 0.3rem;
+    transform: rotateZ(-25deg);
+    z-index: 8;
+}
+
+.leaf-4 {
+    right: 5.4rem;
+    bottom: -0.6rem;
+    transform: rotateZ(5deg);
+    z-index: 7;
+}
+
+.element-stick {
+    width: 0.5rem;
+    height: 2rem;
+    position: absolute;
+    bottom: 3.75rem;
+    background: hsl(85, 100%, 24%);
+    border: 1px solid hsl(85, 100%, 21%);
+    border-radius: 0rem 0rem 0.25rem 0.25rem;
+    z-index: 5;
 }
