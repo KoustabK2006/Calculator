@@ -112,3 +112,11 @@ function showResult() {
   else
     display.value = "Error";
 }
+
+display.addEventListener("input", () => {
+    display.value = display.value.replace(/[^0-9.+\-*/%]/g, "");
+});
+
+display.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") showResult();
+});
