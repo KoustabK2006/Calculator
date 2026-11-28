@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Dosis:wght@200;300;400;500;600;700;800&display=swap");
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "Dosis", "Rockwell", sans-serif;
+}
+
+:root {
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #a702e8ee;
+    background-image: url(images/background.jpg);
+    background-blend-mode: hard-light;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
