@@ -24,7 +24,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #a702e8ee;
+    background-color: #ccb7d5;
     background-image: url(images/background.jpg);
     background-blend-mode: hard-light;
     background-size: cover;
@@ -45,7 +45,7 @@ body {
         inset -2px -2px 5px -3px var(--shadowLight),
         2px 2px 5px -3px var(--shadowDark),
         inset 2px 2px 5px -3px var(--shadowDark);
-    backdrop-filter: blur(2.5px);
+    backdrop-filter: blur(5px);
 }
 
 input::-webkit-outer-spin-button,
