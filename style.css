@@ -72,8 +72,9 @@ input::-webkit-inner-spin-button {
     letter-spacing: calc(0.25 * var(--index));
     word-spacing: calc(-0.5 * var(--index));
     overflow: hidden;
-    user-select: text;
-    cursor: text;
+    user-select: none;
+    cursor: default;
+    caret-color: transparent;
     outline: none;
     z-index: 1;
 }
