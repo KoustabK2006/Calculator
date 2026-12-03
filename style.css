@@ -64,10 +64,10 @@ input::-webkit-inner-spin-button {
     border: none;
     border-radius: calc(2 * var(--index));
     box-shadow:
-        -2px -2px 2px -2px var(--shadowLight),
-        inset -2px -2px 2px -2px var(--shadowLight),
-        2px 2px 5px -2px var(--shadowDark),
-        inset 2px 2px 5px -2px var(--shadowDark);
+        inset 4px 4px 5px -2px var(--shadowDark),
+        inset -3px -3px 8px -2px var(--shadowLight),
+        -1px -1px 1px -1px var(--shadowDark),
+        1px 1px 1px -1px var(--shadowLight);
     color: var(--color);
     letter-spacing: calc(0.25 * var(--index));
     word-spacing: calc(-0.5 * var(--index));
