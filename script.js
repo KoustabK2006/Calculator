@@ -10,27 +10,29 @@ const symbols = {
   mod: "%"
 };
 
+function handleAction(id) {
+  if (display.value === "Error")
+    display.value = "";
+
+  if (id === "allClear")
+    display.value = "";
+  else if (id === "delete")
+    display.value = display.value.slice(0, -1);
+  else if (id === "equal")
+    showResult();
+  else if (id === "numDecimal")
+    addDecimal();
+  else if (id in symbols)
+    addOperation(symbols[id]);
+  else
+    display.value += id.slice(3);
+
+  display.scrollLeft = display.scrollWidth;
+}
+
 buttons.forEach((button) => {
   button.addEventListener("click", function () {
-    const id = button.id;
-
-    if(display.value === "Error")
-      display.value = ""; // clear, then carry on
-
-    if(id === "allClear")
-      display.value = "";
-    else if(id === "delete")
-      display.value = display.value.slice(0, -1);
-    else if(id === "equal")
-      showResult();
-    else if(id === "numDecimal")
-      addDecimal();
-    else if(id in symbols)
-      addOperation(symbols[id]);
-    else
-      display.value += id.slice(3);
-
-    display.scrollLeft = display.scrollWidth;
+    handleAction(button.id);
   });
 });
 
@@ -117,10 +119,32 @@ function showResult() {
     display.value = "Error";
 }
 
-display.addEventListener("input", () => {
-    display.value = display.value.replace(/[^0-9.+\-*/%]/g, "");
-});
+const keyMap = {
+  ".": "numDecimal",
+  "+": "plus",
+  "-": "minus",
+  "*": "multiply",
+  "/": "divide",
+  "%": "mod",
+  Enter: "equal",
+  "=": "equal",
+  Backspace: "delete",
+  Escape: "allClear",
+  Delete: "allClear"
+};
 
-display.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") showResult();
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  let actionId = null;
+  if (/^[0-9]$/.test(event.key)) {
+    actionId = `num${event.key}`;
+  } else if (event.key in keyMap) {
+    actionId = keyMap[event.key];
+  }
+
+  if (actionId) {
+    event.preventDefault();
+    handleAction(actionId);
+  }
 });
