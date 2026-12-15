@@ -348,7 +348,7 @@
 }
 
 /* Hover, Menu & Auto-Bloom Effects
-   .bloomed is added and removed by logo-script.js on a timer */
+   .bloomed is added and removed by the script in index.html on a timer */
 
 .logo:hover::before,
 .logo.bloomed::before {
