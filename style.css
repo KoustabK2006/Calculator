@@ -238,7 +238,8 @@ body::before {
     }
 }
 
-.numpad:active {
+.numpad:active,
+.numpad.pressed {
     transform: scale(0.94);
     background-color: var(--glass-fill-strong);
 }
