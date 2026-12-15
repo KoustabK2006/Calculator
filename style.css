@@ -26,12 +26,58 @@
     --clear: hsl(0, 100%, 74%);
     --clear-fill: hsla(0, 100%, 60%, 0.25);
 
-    --index: min(1rem, calc(100vw - 2 * 5vw) / 25, 2.3svh);
+    /* ---------- Layout ---------- */
+    --gap: 1rem;
+
+    /* Logo: drawn at 20rem, then scaled. Its on-screen size is --logo-size */
+    --logo-scale: 0.3;
+    --logo-size: calc(20rem * var(--logo-scale));
+
+    /* 1% of the screen height. Uses svh (the height with the phone's
+       browser bars showing) where supported, plain vh otherwise */
+    --vh: 1vh;
+
+    /* --index is the unit everything on the calculator is sized in.
+       The calculator is about 25 index wide and 40 index tall.
+       Portrait: the logo gets its own strip at the top, so the
+       calculator must fit in the height below it. */
+    --index: min(
+        1rem,
+        calc((100vw - 2 * var(--gap)) / 25),
+        calc((100 * var(--vh) - var(--logo-size) - 3 * var(--gap)) / 40)
+    );
+}
+
+@supports (height: 1svh) {
+    :root {
+        --vh: 1svh;
+    }
+}
+
+/* Bigger logo on large screens */
+@media (min-width: 840px) and (min-height: 640px) {
+    :root {
+        --logo-scale: 0.5;
+    }
+}
+
+/* Landscape: plenty of width, little height. The logo sits beside the
+   calculator instead of above it, so we keep a free strip at each side. */
+@media (orientation: landscape) {
+    :root {
+        --index: min(
+            1rem,
+            calc((100vw - 2 * (var(--logo-size) + var(--gap))) / 25),
+            calc((100 * var(--vh) - 3 * var(--gap)) / 40)
+        );
+    }
 }
 
 body {
     min-height: 100vh;
     min-height: 100dvh;
+    /* Portrait: leave room above the calculator for the logo */
+    padding: calc(var(--logo-size) + var(--gap)) var(--gap) var(--gap);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -40,7 +86,12 @@ body {
     background-blend-mode: hard-light;
     background-size: cover;
     background-position: center;
-    overflow: hidden;
+}
+
+@media (orientation: landscape) {
+    body {
+        padding: var(--gap);
+    }
 }
 
 /* Nebula glow behind the calculator: gives the glass something to blur */
@@ -107,7 +158,6 @@ body::before {
     font-size: calc(3.5 * var(--index));
     font-weight: 300;
     color: var(--text);
-    text-shadow: 0 0 0.75rem rgba(255, 255, 255, 0.35);
     letter-spacing: calc(0.15 * var(--index));
     background: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.08);
