@@ -7,11 +7,24 @@
 }
 
 :root {
-    --color: #ffffff;
-    --shadowLight: #ffffff55;
-    --shadowDark: #000000aa;
-    --equalColor: #ffa500cc;
-    --deleteColor: #ff0000bb;
+    /* Text */
+    --text: #ffffff;
+    --text-soft: rgba(255, 255, 255, 0.7);
+
+    /* Glass surfaces */
+    --glass-fill: rgba(255, 255, 255, 0.08);
+    --glass-fill-strong: rgba(255, 255, 255, 0.16);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-highlight: rgba(255, 255, 255, 0.32);
+    --glass-blur: 20px;
+
+    /* Accents (matched to the Lotus logo pink) */
+    --accent: hsl(340, 100%, 78%);
+    --accent-glow: hsla(330, 100%, 65%, 0.45);
+    --equal-from: hsla(345, 100%, 70%, 0.9);
+    --equal-to: hsla(275, 85%, 60%, 0.9);
+    --clear: hsl(0, 100%, 74%);
+    --clear-fill: hsla(0, 100%, 60%, 0.25);
 
     --index: min(1rem, calc(100vw - 2 * 5vw) / 25, 2.3svh);
 }
@@ -30,125 +43,158 @@ body {
     overflow: hidden;
 }
 
+/* Nebula glow behind the calculator: gives the glass something to blur */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 38% 38%, hsla(280, 90%, 55%, 0.35), transparent 30%),
+        radial-gradient(circle at 62% 62%, hsla(330, 100%, 60%, 0.3), transparent 30%),
+        radial-gradient(circle at 60% 30%, hsla(200, 100%, 55%, 0.18), transparent 25%);
+    animation: nebula-drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes nebula-drift {
+    from {
+        transform: rotate(0deg) scale(1);
+    }
+    to {
+        transform: rotate(25deg) scale(1.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+}
+
+/* ---------- Calculator panel ---------- */
+
 .calculator {
-    padding: calc(0.5 * var(--index));
     width: calc(25 * var(--index));
-    height: calc(40 * var(--index));
+    padding: calc(1.25 * var(--index));
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: calc(1.5 * var(--index));
     border-radius: calc(2.5 * var(--index));
     background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.02) 100%
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.04) 100%
     );
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-top-color: rgba(255, 255, 255, 0.32);
-    border-left-color: rgba(255, 255, 255, 0.26);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-highlight);
+    border-left-color: rgba(255, 255, 255, 0.24);
     box-shadow:
-        0 26px 55px -8px rgba(0, 0, 0, 0.72),
-        10px 14px 28px -6px rgba(0, 0, 0, 0.55),
-        0 0 36px -6px rgba(204, 183, 213, 0.24),
-        inset 2px 2px 6px -1px rgba(255, 255, 255, 0.32),
-        inset -2px -2px 6px -1px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(3px) saturate(125%);
-    -webkit-backdrop-filter: blur(3px) saturate(125%);
+        0 1.5rem 3rem -0.75rem rgba(0, 0, 0, 0.65),
+        0 0 3rem -1rem var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
 }
 
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
+/* ---------- Display ---------- */
 
 .display {
-    padding: 0 calc(1.25 * var(--index));
     width: 100%;
-    aspect-ratio: 1 / 0.35;
+    height: calc(7.5 * var(--index));
+    padding: 0 calc(1.25 * var(--index));
     text-align: right;
     font-size: calc(3.5 * var(--index));
-    background: transparent;
-    border: none;
-    border-radius: calc(2 * var(--index));
-    box-shadow:
-        inset 4px 4px 5px -2px var(--shadowDark),
-        inset -3px -3px 8px -2px var(--shadowLight),
-        -1px -1px 1px -1px var(--shadowDark),
-        1px 1px 1px -1px var(--shadowLight);
-    color: var(--color);
-    letter-spacing: calc(0.25 * var(--index));
-    word-spacing: calc(-0.5 * var(--index));
+    font-weight: 300;
+    color: var(--text);
+    text-shadow: 0 0 0.75rem rgba(255, 255, 255, 0.35);
+    letter-spacing: calc(0.15 * var(--index));
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+    border-radius: calc(1.75 * var(--index));
+    box-shadow: inset 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35);
     overflow: hidden;
     user-select: none;
     cursor: default;
     caret-color: transparent;
     outline: none;
-    z-index: 1;
 }
 
 .display::placeholder {
-    color: var(--color);
+    color: var(--text);
 }
 
-.display::selection {
-    background-color: #a702e823;
-    color: #a702e8cc;
-}
+/* ---------- Keypad ---------- */
 
 .buttons {
-    width: 100%;
-    aspect-ratio: 1 / 1.25;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    column-gap: calc(0.25 * var(--index));
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(1 * var(--index));
     user-select: none;
 }
 
 .numpad {
-    width: calc(5 * var(--index));
     aspect-ratio: 1;
-    border-radius: calc(2 * var(--index));
-    border: none;
-    box-shadow:
-        -2px -2px 2px -2px var(--shadowLight),
-        -2px -2px 2px -2px var(--shadowLight),
-        2px 2px 5px -2px var(--shadowDark),
-        2px 2px 5px -2px var(--shadowDark);
     font-size: calc(2 * var(--index));
-    background: transparent;
-    transition:
-        all ease-in-out 350ms,
-        transform ease-in-out 100ms;
-    color: var(--color);
-    cursor: pointer;
-}
-
-.numpad:hover {
+    font-weight: 500;
+    color: var(--text);
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    border-top-color: rgba(255, 255, 255, 0.24);
+    border-radius: calc(1.5 * var(--index));
     box-shadow:
-        -2px -2px 2px -2px var(--shadowLight),
-        inset -2px -2px 2px -2px var(--shadowLight),
-        2px 2px 5px -2px var(--shadowDark),
-        inset 2px 2px 5px -2px var(--shadowDark);
+        0 0.25rem 0.75rem rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition:
+        background-color 200ms ease,
+        box-shadow 200ms ease,
+        transform 100ms ease;
 }
 
-.numpad:active {
-    transform: scale(0.92);
+.numpad.operator {
+    color: var(--accent);
+}
+
+#allClear {
+    color: var(--clear);
 }
 
 #equal {
-    width: calc(11 * var(--index));
-    height: calc(5 * var(--index));
+    grid-column: span 2;
+    aspect-ratio: auto;
+    background: linear-gradient(135deg, var(--equal-from), var(--equal-to));
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 0.25rem 1.25rem var(--accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-#equal:hover,
-#equal:focus {
-    background-color: var(--equalColor);
+/* Hover only on devices with a real mouse, so it never "sticks" on touch screens */
+@media (hover: hover) {
+    .numpad:hover {
+        background-color: var(--glass-fill-strong);
+    }
+
+    #allClear:hover {
+        background-color: var(--clear-fill);
+    }
+
+    #equal:hover {
+        box-shadow:
+            0 0.25rem 2rem var(--accent-glow),
+            inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
 }
 
-#allClear:hover,
-#allClear:focus {
-    background-color: var(--deleteColor);
+.numpad:active {
+    transform: scale(0.94);
+    background-color: var(--glass-fill-strong);
+}
+
+/* Visible ring only when using the keyboard (Tab key) */
+.numpad:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
