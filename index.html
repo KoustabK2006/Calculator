@@ -65,60 +65,47 @@
         </button>
 
         <div class="calculator">
-            <input class="display" type="text" placeholder="0" inputmode="none" readonly />
+            <input
+                class="display"
+                type="text"
+                placeholder="0"
+                inputmode="none"
+                readonly
+                aria-label="Calculator display"
+            />
             <div class="buttons">
-                <button class="numpad" id="allClear">AC</button>
-                <button class="numpad" id="mod">
-                    <i class="fa-solid fa-percent"></i>
+                <button class="numpad" id="allClear" aria-label="All clear">AC</button>
+                <button class="numpad" id="mod" aria-label="Modulo">
+                    <i class="fa-solid fa-percent" aria-hidden="true"></i>
                 </button>
-                <button class="numpad" id="divide">
-                    <i class="fa-solid fa-divide"></i>
+                <button class="numpad" id="divide" aria-label="Divide">
+                    <i class="fa-solid fa-divide" aria-hidden="true"></i>
                 </button>
-                <button class="numpad" id="delete">
-                    <i class="fa-solid fa-delete-left"></i>
+                <button class="numpad" id="delete" aria-label="Delete">
+                    <i class="fa-solid fa-delete-left" aria-hidden="true"></i>
                 </button>
-                <button class="numpad" id="num7">
-                    <i class="fa-solid fa-7"></i>
+                <button class="numpad" id="num7">7</button>
+                <button class="numpad" id="num8">8</button>
+                <button class="numpad" id="num9">9</button>
+                <button class="numpad" id="multiply" aria-label="Multiply">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
-                <button class="numpad" id="num8">
-                    <i class="fa-solid fa-8"></i>
+                <button class="numpad" id="num4">4</button>
+                <button class="numpad" id="num5">5</button>
+                <button class="numpad" id="num6">6</button>
+                <button class="numpad" id="minus" aria-label="Minus">
+                    <i class="fa-solid fa-minus" aria-hidden="true"></i>
                 </button>
-                <button class="numpad" id="num9">
-                    <i class="fa-solid fa-9"></i>
+                <button class="numpad" id="num1">1</button>
+                <button class="numpad" id="num2">2</button>
+                <button class="numpad" id="num3">3</button>
+                <button class="numpad" id="plus" aria-label="Plus">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
                 </button>
-                <button class="numpad" id="multiply">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <button class="numpad" id="num4">
-                    <i class="fa-solid fa-4"></i>
-                </button>
-                <button class="numpad" id="num5">
-                    <i class="fa-solid fa-5"></i>
-                </button>
-                <button class="numpad" id="num6">
-                    <i class="fa-solid fa-6"></i>
-                </button>
-                <button class="numpad" id="minus">
-                    <i class="fa-solid fa-minus"></i>
-                </button>
-                <button class="numpad" id="num1">
-                    <i class="fa-solid fa-1"></i>
-                </button>
-                <button class="numpad" id="num2">
-                    <i class="fa-solid fa-2"></i>
-                </button>
-                <button class="numpad" id="num3">
-                    <i class="fa-solid fa-3"></i>
-                </button>
-                <button class="numpad" id="plus">
-                    <i class="fa-solid fa-plus"></i>
-                </button>
-                <button class="numpad" id="num0">
-                    <i class="fa-solid fa-0"></i>
-                </button>
-                <button class="numpad" id="numDecimal">•</button>
-                <button class="numpad" id="equal">
-                    <i class="fa-solid fa-equals"></i>
+                <button class="numpad" id="num0">0</button>
+                <button class="numpad" id="numDecimal" aria-label="Decimal point">.</button>
+                <button class="numpad" id="equal" aria-label="Equals">
+                    <i class="fa-solid fa-equals" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
