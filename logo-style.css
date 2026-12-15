@@ -33,9 +33,21 @@
        top-left corner keeps the logo pinned there at any size. */
     transform-origin: top left;
     transform: scale(var(--logo-scale, 0.3));
-    transition:
-        box-shadow linear 500ms,
-        border-radius cubic-bezier(0.75, 0, 0.25, 1) 600ms;
+    transition: border-radius cubic-bezier(0.75, 0, 0.25, 1) 600ms;
+}
+
+/* Pink inner glow, faded in on hover / bloom (animating opacity is
+   much cheaper for the browser than animating box-shadow) */
+.logo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0px 0px 1rem 0.5rem hsl(350, 100%, 70%, 0.75); /* Adjust inset glow from here */
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity;
+    transition: opacity linear 500ms;
 }
 
 /* The lotus itself: a real button filling the whole logo box */
@@ -74,6 +86,7 @@
     grid-template-columns: 10rem 10rem;
     grid-template-rows: 10rem 10rem;
     transform: scale(0);
+    will-change: transform;
     transition: transform cubic-bezier(0.75, 0, 0.25, 1) 600ms;
     z-index: 7;
 }
@@ -175,6 +188,7 @@
     text-shadow:
         0 0 0.75em hsl(350, 100%, 80%, 1),
         0 0 0.1em hsl(0, 0%, 100%, 0.1);
+    will-change: transform;
     transition: all cubic-bezier(0.75, 0, 0.25, 1) 750ms;
     z-index: 1;
 }
@@ -214,6 +228,7 @@
     );
     border: 1px solid var(--pink-dark);
     border-radius: 100% 0;
+    will-change: transform;
     transition: transform cubic-bezier(0, 0.6, 1, 1) 500ms;
 }
 
@@ -289,6 +304,7 @@
     );
     border: 1px solid var(--green-dark);
     border-radius: 100% 0;
+    will-change: transform;
     transition: transform cubic-bezier(0, 0.6, 1, 1) 500ms;
 }
 
@@ -331,51 +347,67 @@
     z-index: 5;
 }
 
-.logo:hover {
-    box-shadow:
-        0 0 1rem 0.5rem hsla(0, 100%, 0%, 0.75),
-        inset 0px 0px 1rem 0.5rem hsl(350, 100%, 70%, 0.75); /* Adjust Box shadow from here */
+/* Hover, Menu & Auto-Bloom Effects
+   .bloomed is added and removed by logo-script.js on a timer */
+
+.logo:hover::before,
+.logo.bloomed::before {
+    opacity: 1;
 }
 
-.logo:hover .logo-text {
+.logo:hover .logo-text,
+.logo.bloomed .logo-text {
     word-spacing: 0.5em;
     transform: translateY(-3em);
 }
 
-.logo:hover .element-left {
+.logo:hover .element-left,
+.logo.bloomed .element-left {
     transform: translateX(-0.9rem) translateY(0.75rem) rotateZ(-90deg);
 }
 
-.logo:hover .element-mid-left {
+.logo:hover .element-mid-left,
+.logo.bloomed .element-mid-left {
     transform: translateX(-0.6rem) translateY(0.25rem) rotateZ(-67.5deg);
 }
 
-.logo:hover .element-mid-right {
+.logo:hover .element-mid-right,
+.logo.bloomed .element-mid-right {
     transform: translateX(0.6rem) translateY(0.25rem) rotateZ(-22.5deg);
 }
 
-.logo:hover .element-right {
+.logo:hover .element-right,
+.logo.bloomed .element-right {
     transform: translateX(0.9rem) translateY(0.8rem) rotateZ(0deg);
 }
 
-.logo:hover .leaf-1 {
+.logo:hover .leaf-1,
+.logo.bloomed .leaf-1 {
     transform: translateX(-0.5rem) translateY(0.9rem) rotateZ(-115deg);
 }
 
-.logo:hover .leaf-2 {
+.logo:hover .leaf-2,
+.logo.bloomed .leaf-2 {
     transform: translateX(-0.5rem) translateY(0.2rem) rotateZ(-75deg);
 }
 
-.logo:hover .leaf-3 {
+.logo:hover .leaf-3,
+.logo.bloomed .leaf-3 {
     transform: translateX(0.5rem) translateY(0.2rem) rotateZ(-15deg);
 }
 
-.logo:hover .leaf-4 {
+.logo:hover .leaf-4,
+.logo.bloomed .leaf-4 {
     transform: translateX(0.5rem) translateY(0.9rem) rotateZ(25deg);
 }
 
 .logo.open {
     border-radius: 50%;
+}
+
+.logo.open::before {
+    opacity: 0;
+    transition: opacity linear 150ms;
 }
 
 .logo.open .status {

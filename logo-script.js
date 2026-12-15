@@ -38,3 +38,22 @@ logo.addEventListener("focusout", (event) => {
         setMenuOpen(false);
     }
 });
+
+// ---------- Auto-Bloom ----------
+// Wait 2.5s, bloom and stay bloomed for 7.5s, close for 2.5s, repeat.
+const BLOOM_MS = 7500;
+const UNBLOOM_MS = 2500;
+
+function cycleBloom(shouldBloom) {
+    logo.classList.toggle("bloomed", shouldBloom);
+    setTimeout(
+        () => cycleBloom(!shouldBloom),
+        shouldBloom ? BLOOM_MS : UNBLOOM_MS,
+    );
+}
+
+// Skip the automatic animation for people who turned on
+// "reduce motion" in their system settings (hover still works)
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setTimeout(() => cycleBloom(true), UNBLOOM_MS);
+}
