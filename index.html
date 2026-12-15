@@ -19,56 +19,76 @@
         />
     </head>
     <body>
-        <button class="logo">
-            <div class="logo-text">L O T U S</div>
-            <div class="logo-container">
-                <div class="element-container">
-                    <div class="logo-element element-left"></div>
-                    <div class="logo-element element-mid-left"></div>
-                    <div class="logo-element element-mid"></div>
-                    <div class="logo-element element-mid-right"></div>
-                    <div class="logo-element element-right"></div>
-                    <div class="element-circle"></div>
+        <div class="logo">
+            <button
+                class="logo-toggle"
+                type="button"
+                aria-label="Lotus: show social links"
+                aria-expanded="false"
+                aria-controls="logo-status"
+            >
+                <span class="logo-text">L O T U S</span>
+                <span class="logo-container">
+                    <span class="element-container">
+                        <span class="logo-element element-left"></span>
+                        <span class="logo-element element-mid-left"></span>
+                        <span class="logo-element element-mid"></span>
+                        <span class="logo-element element-mid-right"></span>
+                        <span class="logo-element element-right"></span>
+                        <span class="element-circle"></span>
+                    </span>
+                    <span class="leaf-container">
+                        <span class="leaves leaf-1"></span>
+                        <span class="leaves leaf-2"></span>
+                        <span class="leaves leaf-3"></span>
+                        <span class="leaves leaf-4"></span>
+                    </span>
+                    <span class="element-stick"></span>
+                </span>
+            </button>
+            <nav class="status" id="logo-status" aria-label="Lotus social links">
+                <div class="all-status youtube-status">
+                    <a
+                        href="https://www.youtube.com/@Lotus_YT_Official"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="YouTube"
+                        tabindex="-1"
+                        ><i class="fa-brands fa-youtube" aria-hidden="true"></i
+                    ></a>
                 </div>
-                <div class="leaf-container">
-                    <div class="leaves leaf-1"></div>
-                    <div class="leaves leaf-2"></div>
-                    <div class="leaves leaf-3"></div>
-                    <div class="leaves leaf-4"></div>
+                <div class="all-status instagram-status">
+                    <a
+                        href="https://www.instagram.com/ig_lotus_official/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                        tabindex="-1"
+                        ><i class="fa-brands fa-instagram" aria-hidden="true"></i
+                    ></a>
                 </div>
-                <div class="element-stick"></div>
-                <div class="status">
-                    <div class="all-status youtube-status">
-                        <a
-                            class="fa-brands fa-youtube"
-                            href="https://www.youtube.com/@Lotus_YT_Official"
-                            target="_blank"
-                        ></a>
-                    </div>
-                    <div class="all-status instagram-status">
-                        <a
-                            class="fa-brands fa-instagram"
-                            href="https://www.instagram.com/ig_lotus_official/"
-                            target="_blank"
-                        ></a>
-                    </div>
-                    <div class="all-status facebook-status">
-                        <a
-                            class="fa-brands fa-facebook-f"
-                            href="https://www.facebook.com/LotusFacebook"
-                            target="_blank"
-                        ></a>
-                    </div>
-                    <div class="all-status twitter-status">
-                        <a
-                            class="fa-brands fa-x-twitter"
-                            href="https://twitter.com/LOTUS_Twitty"
-                            target="_blank"
-                        ></a>
-                    </div>
+                <div class="all-status facebook-status">
+                    <a
+                        href="https://www.facebook.com/LotusFacebook"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook"
+                        tabindex="-1"
+                        ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i
+                    ></a>
                 </div>
-            </div>
-        </button>
+                <div class="all-status twitter-status">
+                    <a
+                        href="https://x.com/LOTUS_Twitty"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="X (Twitter)"
+                        tabindex="-1"
+                        ><i class="fa-brands fa-x-twitter" aria-hidden="true"></i
+                    ></a>
+                </div>
+            </nav>
+        </div>
 
         <div class="calculator">
             <input
@@ -117,5 +137,6 @@
         </div>
 
         <script src="script.js"></script>
+        <script src="logo-script.js"></script>
     </body>
 </html>

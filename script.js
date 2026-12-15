@@ -135,6 +135,9 @@ const keyMap = {
 
 document.addEventListener("keydown", (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
+  // Let the logo handle Enter and Escape itself when it has focus
+  const inLogo = event.target instanceof Element && event.target.closest(".logo");
+  if (inLogo && (event.key === "Enter" || event.key === "Escape")) return;
 
   let actionId = null;
   if (/^[0-9]$/.test(event.key)) {

@@ -1,7 +1,9 @@
 .logo,
+.logo-toggle,
 .logo-text,
 .logo-container,
-.logo-container,
+.element-container,
+.logo-element,
 .element-circle,
 .leaf-container,
 .leaves,
@@ -17,8 +19,7 @@
     position: absolute;
     top: -7rem;
     left: -7rem;
-    border: none;
-    border-radius: 0 0 3em 0;
+    border-radius: 0 0 2.5rem 0;
     background: transparent;
     backdrop-filter: blur(5px); /* Adjust Backdrop blur from here */
     box-shadow: 0px 0px 1rem 0.5rem hsl(0, 100%, 0%, 0.75); /* Adjust Box shadow from here */
@@ -27,7 +28,6 @@
     justify-content: center;
     align-items: center;
     user-select: none;
-    cursor: pointer;
     transform: scale(0.3); /* Scale Up or Down the Logo from here */
     transition:
         box-shadow linear 500ms,
@@ -42,7 +42,31 @@
     }
 }
 
+/* The lotus itself: a real button filling the whole logo box */
+.logo-toggle {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    border: none;
+    border-radius: inherit;
+    cursor: pointer;
+}
+
+.logo-toggle:focus-visible {
+    outline: 0.75rem solid hsl(350, 100%, 82%);
+    outline-offset: -0.75rem;
+}
+
+/* Social menu: a sibling of the button, not inside it */
 .status {
+    top: 0;
+    left: 0;
     width: 20rem;
     aspect-ratio: 1;
     border-radius: 50%;
@@ -145,7 +169,7 @@
     height: 2.5rem;
     color: hsl(350, 100%, 75%);
     position: absolute;
-    font-size: 2.5em;
+    font-size: 2.0833rem;
     font-family:
         "Varela Round", "Poppins", "Rockwell", sans-serif;
     font-weight: 600;
@@ -181,7 +205,7 @@
 .logo-element {
     --pink-light: hsl(350, 100%, 85%);
     --pink-dark: hsl(350, 100%, 72%);
-    width: 8em;
+    width: 6.6667rem;
     aspect-ratio: 1;
     position: absolute;
     background: linear-gradient(
@@ -354,10 +378,10 @@
     transform: translateX(0.5rem) translateY(0.9rem) rotateZ(25deg);
 }
 
-.logo:focus {
+.logo.open {
     border-radius: 50%;
 }
 
-.logo:focus .status {
+.logo.open .status {
     transform: scale(1);
 }
